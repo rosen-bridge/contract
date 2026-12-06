@@ -24,7 +24,7 @@ object Utils {
     var resultJson: Json = Json.Null
     
     generalConfig.keys.toSeq.foreach(conf => {
-      if ((conf contains networkType) || networkType.isEmpty){
+      if (networkType.isEmpty || conf == networkType){
         val fileType = conf ++ ".json"
         val tokensMap = TokensMap.readTokensFromFiles(Configs.tokensMapDirPath, List(fileType))
         val tokensMapJson = tokensMap.deepMerge(
