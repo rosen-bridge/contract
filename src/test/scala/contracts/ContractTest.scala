@@ -936,7 +936,7 @@ class ContractTest extends TestSuite {
         val permitBox = Boxes.createPermitBox(ctx, rwtCount, WID).convertToInputWith(Boxes.getRandomHexString(), 0)
         val WIDBox = Boxes.createBoxForUser(ctx, prover.getAddress, 1e9.toLong, new ErgoToken(WID, 2L))
         val repoOut = Boxes.createRepo(ctx, 100000L + rwtCount, 200 - rwtCount, 100L, 4)
-        val watcherCollateral = Boxes.createWatcherCollateralBoxInput(ctx, 1e9.toLong, 100, WID, rwtCount)
+        val watcherCollateral = Boxes.createWatcherCollateralBoxInput(ctx, 1e9.toLong, 0, WID, rwtCount)
         val tx = ctx.newTxBuilder().addInputs(repoBox, watcherCollateral, permitBox, WIDBox)
           .fee(Configs.fee)
           .addOutputs(repoOut)
