@@ -22,9 +22,14 @@ object Utils {
   def createTokenMap(networkVersion: String, networkType: String = "", saved: Boolean = true): Json = {
     val generalConfig = Configs.generalConfig
     var resultJson: Json = Json.Null
-    
+
+    if (networkType.nonEmpty && !generalConfig.contains(networkType)) {
+      println(s"No token map config found for network type: $networkType")
+      return resultJson
+    }
+
     generalConfig.keys.toSeq.foreach(conf => {
-      if ((conf contains networkType) || networkType.isEmpty){
+      if (networkType.isEmpty || conf == networkType){
         val fileType = conf ++ ".json"
         val tokensMap = TokensMap.readTokensFromFiles(Configs.tokensMapDirPath, List(fileType))
         val tokensMapJson = tokensMap.deepMerge(
